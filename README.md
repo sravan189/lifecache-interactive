@@ -1,41 +1,19 @@
 # LifeCache
 
-LifeCache is an evidence-aware personal experience reconstruction interface for SNH-AD-05.
+Fresh trust-first front end for SNH-AD-05, designed as the visible product layer for a React Native/Expo mobile build.
 
-## What is included
+## Included in this deployment
+- Mobile-responsive product shell with Overview, Reconstruct, Evidence ledger, and Workspace controls
+- Multimodal evidence intake UI for photos, screenshots, PDFs, audio, typed context
+- Evidence-linked timeline with direct, inferred and uncertainty labels
+- Searchable timeline and visible confidence/trust boundary
+- Consent, privacy boundary, and delete-memory flow surfaces
 
-- Sign-up and sign-in UX with validation and account-scoped demo workspaces
-- Authenticated product shell with Overview, Reconstruct, Evidence ledger, and Workspace views
-- Interactive reconstruction prompt workflow
-- Provenance ledger with direct versus inferred evidence and confidence
-- Responsive UI for desktop and mobile
-- Backend-ready boundary: frontend uses browser-local demo data only and does not contain API keys
+## Honest deployment boundary
+This public GitHub Pages build is a browser-local evaluation mode. It does not claim production authentication, database persistence, OCR, speech-to-text, phone permissions, encryption at rest, or live AI provider calls. No API keys or credentials are included.
 
-## Honest demo boundary
-
-This deployed build is a secure front-end evaluation mode. Accounts and evidence are stored in the browser's local storage for the current device. It is not production authentication and must not be used for sensitive personal data.
-
-## Production wiring
-
-Replace the local account adapter in `app.js` with a server-side auth provider such as Supabase Auth, Firebase Auth, Clerk, or a custom API. The server should own password hashing, sessions or JWT verification, tenant/account authorization, ingestion jobs, provider OAuth tokens, database access, and reconstruction processing. Frontend environment variables may contain public configuration only. Secret API keys belong in server environment variables or a managed secret store.
-
-Suggested API surface:
-
-- `POST /auth/register`
-- `POST /auth/login`
-- `POST /auth/logout`
-- `GET /me`
-- `GET /workspaces/:id/events`
-- `POST /workspaces/:id/reconstructions`
-- `GET /workspaces/:id/evidence`
-- `POST /workspaces/:id/connectors/:provider`
-
-Suggested tables: `users`, `workspaces`, `workspace_members`, `sources`, `raw_signals`, `events`, `event_evidence`, `reconstruction_runs`, and `audit_log`. Every query must enforce workspace ownership server-side.
+## Production wiring plan
+Use an Expo mobile client with SQLite/secure local file storage, a backend API for optional processing, Supabase or MongoDB for account-scoped encrypted records, and provider OAuth/API keys stored only server-side. Required server controls: password hashing or managed auth, tenant authorization, consent records, deletion jobs, audit events, signed upload URLs, encryption keys, rate limits, and provider redaction. The reconstruction response should return source IDs, confidence, inference status, contradictions, and missing-signal flags for every event.
 
 ## Run locally
-
-```bash
-python3 -m http.server 4173
-```
-
-Open `http://localhost:4173`, create a demo account with an eight-character password, then test the sign-in flow.
+Open `index.html` in a browser. The build has no package manager or external runtime dependency.
