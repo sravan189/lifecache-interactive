@@ -1,3 +1,11 @@
+
+/* patch marker */
+/* Explicit trust-first login criteria for the public evaluation build. */
+const lcEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const lcPassword=/^(?=.{10,72}$)(?=.*[A-Za-z])(?=.*\d)(?!.*\s).+$/;
+const lcOriginalAuth=auth;
+auth=function(){lcOriginalAuth();const form=document.querySelector('#authForm');if(!form)return;const email=form.querySelector('[name=email]'),password=form.querySelector('[name=password]'),error=document.querySelector('#error');password.setAttribute('minlength','10');password.setAttribute('maxlength','72');form.onsubmit=function(e){e.preventDefault();const f=new FormData(form),mail=String(f.get('email')||'').trim().toLowerCase(),pass=String(f.get('password')||'');if(!lcEmail.test(mail))return error.textContent='Enter a valid email address such as name@example.com.';if(!lcPassword.test(pass))return error.textContent='Password must be 10-72 characters, include a letter and a number, and contain no spaces.';if(state.mode==='signup'&&String(f.get('name')||'').trim().length<2)return error.textContent='Enter your name.';if(state.mode==='signup'){if(state.accounts[mail])return error.textContent='An account already exists.';state.accounts[mail]={name:String(f.get('name')||'').trim(),evidence:[],events:[],reviews:{}};save()}else if(!state.accounts[mail])return error.textContent='No workspace found for this email. Create an account first.';state.user={email:mail,name:state.accounts[mail].name||mail.split('@')[0]};render()};};
+auth();
 const app=document.querySelector('#app');
 const KEY='lifecache.accounts.v3';
 const TYPES=['photo','screenshot','voice','location','calendar','message','document','app'];
